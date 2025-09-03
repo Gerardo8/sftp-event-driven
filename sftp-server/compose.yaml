@@ -1,0 +1,20 @@
+services:
+  openmediavault:
+    image: 'ikogan/openmediavault:latest'
+    container_name: 'openmediavault'
+    restart: 'unless-stopped'
+    network_mode: 'bridge'
+    ports:
+      - '80:80'
+      - '22:22'
+    volumes:
+      - '/tmp/nas:/data'
+      - '/etc/localtime:/etc/localtime:ro'
+  mongodb:
+    image: 'mongo:latest'
+    environment:
+      - 'MONGO_INITDB_DATABASE=mydatabase'
+      - 'MONGO_INITDB_ROOT_PASSWORD=secret'
+      - 'MONGO_INITDB_ROOT_USERNAME=root'
+    ports:
+      - '27017:27017'

@@ -1,0 +1,6 @@
+spring:
+  application:
+  name: sftp-worker-service
+  pulsar:
+    client:
+      service-url: pulsar://localhost:6650

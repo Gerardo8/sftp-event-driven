@@ -1,0 +1,13 @@
+type Message {
+    id: String
+    payload: String
+}
+
+type Query {
+
+    required: String
+}
+type Subscription {
+
+    messageSubscription: Message
+}
